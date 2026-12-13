@@ -3,27 +3,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Página de Informes</title>
+    <title>Tintas - Catálogos e Manuais</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="catalogos">
-        <h2><a href="https://valdineymartins.github.io/catalogos-e-manuais/index.html" target="_blank"><img src="https://img.icons8.com/?size=96&id=0mAtpPoNoAEd&format=png">Pagina de catalogos</a></h2>
+
+    <!-- TELA DE LOGIN -->
+    <div id="tela-login" role="dialog" aria-modal="true" aria-labelledby="titulo-login">
+        <div class="caixa-login">
+            <h2 id="titulo-login">Acesso Restrito</h2>
+
+            <!-- Espaço para o Avatar -->
+            <img src="https://scontent.fgyn2-1.fna.fbcdn.net/v/t39.30808-1/263152732_1562720484087122_4659213001634508103_n.png?stp=dst-png&cstp=mx1081x1081&ctp=s200x200&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=2d3e12&_nc_ohc=It7bgYoDnMoQ7kNvwFPU1rE&_nc_oc=AdqBWR_WGBAx-CxeNpjkTAOBLFQSaCXoUHqyF2Y00m5FSVXONnCGHA65h5q9WYGk31qxsf1zZFG3rOXKi1iLPO3P&_nc_zt=24&_nc_ht=scontent.fgyn2-1.fna&_nc_gid=WfcyYmpmdOwmO2Nll2AgAA&_nc_ss=7a389&oh=00_AQVNVmiR5Vo1wo80NH2_woayPU4FCQnQ7bDBRr7YkOH07A&oe=6B24B526" alt="Foto de Avatar" class="foto-avatar">
+
+            <p>Digite a senha para acessar os catálogos e manuais.</p>
+            <input
+                type="password"
+                id="campo-senha"
+                placeholder="Digite a senha"
+                aria-label="Digite a senha"
+                autocomplete="current-password"
+                enterkeyhint="go"
+                onkeypress="verificarEnter(event)"
+            >
+            <button type="button" onclick="validarSenha()">Entrar</button>
+
+            <p id="mensagem-erro" role="alert">Senha incorreta. Tente novamente.</p>
+
+            <div style="margin-top: 18px;">
+                <a href="https://wa.me/5564999312194?text=meu%20link" target="_blank" rel="noopener noreferrer">
+                    Solicitar acesso <img id="icone" src="https://cdn-icons-png.flaticon.com/128/3670/3670051.png" alt="WhatsApp"> Valdiney Martins
+                </a>
+            </div>
+        </div>
     </div>
-    <header>
-        <h3>Lista de Atividades</h3>
-    </header>
 
-    <main>
-        <section id="informes">
-            <!-- Informes serão inseridos via script.js -->
-        </section>
-    </main>
+    <!-- CONTEÚDO ORIGINAL DO SITE -->
+    <div id="conteudo-site">
+        <!-- MENU DE NAVEGAÇÃO -->
+        <nav aria-label="Menu principal">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="catalogos.html" target="_blank" rel="noopener noreferrer">Catálogos</a></li>
+                <li><a href="https://valdineymartins.github.io/pintores/" target="_blank" rel="noopener noreferrer">Pintores</a></li>
+                <li><a href="aprender.html" target="_blank" rel="noopener noreferrer">Aprender</a></li>
+                <li><a href="campanhas.html" target="_blank" rel="noopener noreferrer">Campanhas</a></li>
+            </ul>
+        </nav>
 
-    <footer>
-        <p>&copy; 2026 - Valdiney Martins</p>
-    </footer>
+        <div class="dicas">
+            <button type="button">Botão 1</button>
+            <button type="button">Botão 2</button>
+            <button type="button">Botão 3</button>
+            <button type="button">Botão 4</button>
+            <button type="button">Botão 5</button>
+        </div>
+    </div>
 
-    <script src="script.js"></script>
+    <!-- SCRIPT DE CONTROLE DA SENHA -->
+    <script>
+        const SENHA_CORRETA = "tintas2026";
+
+        window.onload = function () {
+            if (sessionStorage.getItem("acessoLiberado") === "true") {
+                liberarSite();
+            }
+        };
+
+        function validarSenha() {
+            const campoSenha = document.getElementById("campo-senha");
+            const senhaDigitada = campoSenha.value;
+            const mensagemErro = document.getElementById("mensagem-erro");
+
+            if (senhaDigitada === SENHA_CORRETA) {
+                sessionStorage.setItem("acessoLiberado", "true");
+                liberarSite();
+            } else {
+                mensagemErro.style.display = "block";
+                campoSenha.value = "";
+                campoSenha.focus();
+            }
+        }
+
+        function liberarSite() {
+            document.getElementById("tela-login").style.display = "none";
+            document.getElementById("conteudo-site").style.display = "block";
+        }
+
+        function verificarEnter(event) {
+            if (event.key === "Enter") {
+                validarSenha();
+            }
+        }
+    </script>
 </body>
 </html>
