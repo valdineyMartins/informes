@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tintas - Catálogos e Manuais</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <!-- TELA DE LOGIN -->
+    <div id="tela-login" role="dialog" aria-modal="true" aria-labelledby="titulo-login">
+        <div class="caixa-login">
+            <h2 id="titulo-login">Acesso Restrito</h2>
+
+            <!-- Espaço para o Avatar -->
+            <img src="https://scontent.fgyn2-1.fna.fbcdn.net/v/t39.30808-1/263152732_1562720484087122_4659213001634508103_n.png?stp=dst-png&cstp=mx1081x1081&ctp=s200x200&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=2d3e12&_nc_ohc=It7bgYoDnMoQ7kNvwFPU1rE&_nc_oc=AdqBWR_WGBAx-CxeNpjkTAOBLFQSaCXoUHqyF2Y00m5FSVXONnCGHA65h5q9WYGk31qxsf1zZFG3rOXKi1iLPO3P&_nc_zt=24&_nc_ht=scontent.fgyn2-1.fna&_nc_gid=WfcyYmpmdOwmO2Nll2AgAA&_nc_ss=7a389&oh=00_AQVNVmiR5Vo1wo80NH2_woayPU4FCQnQ7bDBRr7YkOH07A&oe=6B24B526" alt="Foto de Avatar" class="foto-avatar">
+
+            <p>Digite a senha para acessar os catálogos e manuais.</p>
+            <input
+                type="password"
+                id="campo-senha"
+                placeholder="Digite a senha"
+                aria-label="Digite a senha"
+                autocomplete="current-password"
+                enterkeyhint="go"
+                onkeypress="verificarEnter(event)"
+            >
+            <button type="button" onclick="validarSenha()">Entrar</button>
+
+            <p id="mensagem-erro" role="alert">Senha incorreta. Tente novamente.</p>
+
+            <div class="link-acesso">
+                <a href="https://wa.me/5564999312194?text=meu%20link" target="_blank" rel="noopener noreferrer">
+                    Solicitar acesso <img id="icone" src="https://cdn-icons-png.flaticon.com/128/3670/3670051.png" alt="WhatsApp"> Valdiney Martins
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MENU DE NAVEGAÇÃO -->
+    <nav aria-label="Menu principal">
+        <ul>
+            <li><a href="index.html">Início</a></li>   
+        </ul>
+    </nav>
+
+     <main>
+        <h1>Campanhas de Vendas</h1>
+
+        <!-- BOTÕES COM LOGOS — MAIORES E MAIS APRESENTÁVEIS -->
+        <div class="botoes_grandes">
+            <div class="grupo">
+                <a href="https://drive.google.com/file/d/1VLIDhPbWw2jUqM0_6_nKQ1yHAPnAsUuo/view?usp=drive_link" target="_blank">
+                    <img src="https://images.akzonobel.com/akzonobel-flourish/coral/icons/logo-coral.png?impolicy=.auto%26imwidth%3D384" alt="Coral">
+                    <span>Coral</span>
+                </a>
+
+                <a href="https://play.google.com/store/apps/details?id=com.winnpayments.psg&pcampaignid=web_share" target="_blank">
+                    <img src="https://play-lh.googleusercontent.com/GJZ6Blxz9gV_n1RQI4DsHEz7mP3s51qPJCTWCY7kvunXFenUH8tmGl1-pTPKqzO5edxVXljLAnD1gZzjQDrzsuo=s48-rw" alt="Coral">
+                    <span>Quartzolit baixar App</span>
+                </a>
+                
+                 <a href="https://youtu.be/o9IEfVEfS48?si=80rrbGK2_Hq9-Vyf" target="_blank">
+                    <img src="https://play-lh.googleusercontent.com/b79Rn8RLq3SwicY_FgxR3hJ9_kAySy4CSxEjdWq1CWc6w8_rfkaHA5WxxmhN2IXKoB106uk3fAISs5MaJnQ3Zg=w2560-h1440-rw" alt="Coral">
+                    <span>Quartzolit video explicatovo</span>
+                </a>
+            </div>
+        </div>
+    </main>
+       
+    <!-- RODAPÉ -->
+    <footer>
+        <a href="https://wa.me/5564999312194?text=meu%20link" target="_blank">
+            <img id="icone" src="https://cdn-icons-png.flaticon.com/128/3670/3670051.png" alt="WhatsApp"> Valdiney Martins
+        </a>
+    </footer>
+
+     
+     <!-- SCRIPT DE CONTROLE DA SENHA E DICAS -->
+    <script>
+        const SENHA_CORRETA = "tintas2026";
+
+        const DICAS_SUPERFICIE = {
+            "paredes": {
+                badge: "Paredes",
+                titulo: "Alvenaria, reboco, massa corrida e gesso",
+                texto: "Verifique umidade, poeira e partes soltas. Em reboco novo ou fraco, aplique fundo preparador de paredes; em áreas internas ou externas, confirme o acabamento (fosco, acetinado ou semibrilho) e o rendimento por demão."
+            },
+            "pisos": {
+                badge: "Pisos",
+                titulo: "Cimento, concreto, calçadas e áreas de circulação",
+                texto: "A superfície deve estar limpa, seca e livre de óleo ou desmoldante. Em pisos porosos ou com tráfego intenso, oriente sobre diluição da 1ª demão e tempo de cura antes da circulação de pessoas ou veículos."
+            },
+            "metais-madeiras": {
+                badge: "Metais e Madeiras",
+                titulo: "Esmaltes, conversores de ferrugem e preparação mista",
+                texto: "Remova ferrugem solta, lixe para aderência e aplique primer ou fundo anticorrosivo adequado ao metal antes do esmalte sintético ou base d'água."
+            },
+            "madeiras": {
+                badge: "Madeiras",
+                titulo: "Vernizes, stains, esmaltes e proteção natural",
+                texto: "Identifique se o cliente busca realçar os veios naturais (verniz ou stain) ou cobrir totalmente (esmalte), avaliando exposição ao sol e chuva."
+            }
+        };
+
+        window.onload = function () {
+            if (sessionStorage.getItem("acessoLiberado") === "true") {
+                liberarSite();
+            }
+        };
+
+        function validarSenha() {
+            const campoSenha = document.getElementById("campo-senha");
+            const senhaDigitada = campoSenha.value;
+            const mensagemErro = document.getElementById("mensagem-erro");
+
+            if (senhaDigitada === SENHA_CORRETA) {
+                sessionStorage.setItem("acessoLiberado", "true");
+                liberarSite();
+            } else {
+                mensagemErro.style.display = "block";
+                campoSenha.value = "";
+                campoSenha.focus();
+            }
+        }
+
+        function liberarSite() {
+            document.getElementById("tela-login").style.display = "none";
+            document.getElementById("conteudo-site").style.display = "block";
+        }
+
+        function verificarEnter(event) {
+            if (event.key === "Enter") {
+                validarSenha();
+            }
+        }
+
+        function mostrarDica(chave) {
+            const dica = DICAS_SUPERFICIE[chave];
+            if (!dica) return;
+
+            document.getElementById("badge-dica").textContent = dica.badge;
+            document.getElementById("titulo-dica").textContent = dica.titulo;
+            document.getElementById("texto-dica").textContent = dica.texto;
+        }
+    </script>
+</body>
+</html>
