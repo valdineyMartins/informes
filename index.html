@@ -30,7 +30,7 @@
 
             <p id="mensagem-erro" role="alert">Senha incorreta. Tente novamente.</p>
 
-            <div style="margin-top: 18px;">
+            <div class="link-acesso">
                 <a href="https://wa.me/5564999312194?text=meu%20link" target="_blank" rel="noopener noreferrer">
                     Solicitar acesso <img id="icone" src="https://cdn-icons-png.flaticon.com/128/3670/3670051.png" alt="WhatsApp"> Valdiney Martins
                 </a>
@@ -51,18 +51,53 @@
             </ul>
         </nav>
 
+        <h3>O que o seu cliente deseja?</h3>
+
         <div class="dicas">
-            <button type="button">Botão 1</button>
-            <button type="button">Botão 2</button>
-            <button type="button">Botão 3</button>
-            <button type="button">Botão 4</button>
-            <button type="button">Botão 5</button>
+            <a href="https://drive.google.com/file/d/1z55mf3vzqL6AHHFNS0bLlVx3asQm5EjN/view?usp=drive_link" target="_blank"><button type="button" onclick="mostrarDica('paredes')">Paredes e isos</button></a>
+            <a href="https://drive.google.com/file/d/1qt9cQSaB19MmNt7L0Xf22MjzQSrf7P1C/view?usp=drive_link" target="_blank"><button type="button" onclick="mostrarDica('metais-madeiras')">Metais e Madeiras</button></a>
+            <a href="https://drive.google.com/file/d/119oq_P0phsP85mTx8GNHnPurCl4zD-IQ/view?usp=drive_link" target="_blank"><button type="button" onclick="mostrarDica('madeiras')">Envernizar</button></a>
+        </div>
+
+        <div class="galeria-imagens">
+        <div class="card-imagem">
+            <img src="https://drive.google.com/thumbnail?id=1e-w3SgP-dSYZPDKwJkykIO9xnr9OSGe_&sz=w1000" alt="Jataí">
+        </div>
+        <div class="card-imagem">
+            <img src="https://drive.google.com/thumbnail?id=1j7b26_shhonovbEc9Jat9nxSGt2iOcSs&sz=w1000" alt="Mineiros">
+        </div>
+        <div class="card-imagem">
+            <img src="https://drive.google.com/thumbnail?id=1FRPyQQYSvZKZqi_N-ttQbQr6CwOlRqyE&sz=w1000" alt="Rio Verde">
         </div>
     </div>
+    </div>
 
-    <!-- SCRIPT DE CONTROLE DA SENHA -->
+    <!-- SCRIPT DE CONTROLE DA SENHA E DICAS -->
     <script>
         const SENHA_CORRETA = "tintas2026";
+
+        const DICAS_SUPERFICIE = {
+            "paredes": {
+                badge: "Paredes",
+                titulo: "Alvenaria, reboco, massa corrida e gesso",
+                texto: "Verifique umidade, poeira e partes soltas. Em reboco novo ou fraco, aplique fundo preparador de paredes; em áreas internas ou externas, confirme o acabamento (fosco, acetinado ou semibrilho) e o rendimento por demão."
+            },
+            "pisos": {
+                badge: "Pisos",
+                titulo: "Cimento, concreto, calçadas e áreas de circulação",
+                texto: "A superfície deve estar limpa, seca e livre de óleo ou desmoldante. Em pisos porosos ou com tráfego intenso, oriente sobre diluição da 1ª demão e tempo de cura antes da circulação de pessoas ou veículos."
+            },
+            "metais-madeiras": {
+                badge: "Metais e Madeiras",
+                titulo: "Esmaltes, conversores de ferrugem e preparação mista",
+                texto: "Remova ferrugem solta, lixe para aderência e aplique primer ou fundo anticorrosivo adequado ao metal antes do esmalte sintético ou base d'água."
+            },
+            "madeiras": {
+                badge: "Madeiras",
+                titulo: "Vernizes, stains, esmaltes e proteção natural",
+                texto: "Identifique se o cliente busca realçar os veios naturais (verniz ou stain) ou cobrir totalmente (esmalte), avaliando exposição ao sol e chuva."
+            }
+        };
 
         window.onload = function () {
             if (sessionStorage.getItem("acessoLiberado") === "true") {
@@ -94,6 +129,15 @@
             if (event.key === "Enter") {
                 validarSenha();
             }
+        }
+
+        function mostrarDica(chave) {
+            const dica = DICAS_SUPERFICIE[chave];
+            if (!dica) return;
+
+            document.getElementById("badge-dica").textContent = dica.badge;
+            document.getElementById("titulo-dica").textContent = dica.titulo;
+            document.getElementById("texto-dica").textContent = dica.texto;
         }
     </script>
 </body>

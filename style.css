@@ -11,9 +11,9 @@ html {
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #ffffff;
+    background-color: #f8fafc;
     color: #333333;
-    line-height: 1.45;
+    line-height: 1.5;
     overflow-x: hidden;
 }
 
@@ -114,6 +114,10 @@ button {
     display: none;
 }
 
+.link-acesso {
+    margin-top: 18px;
+}
+
 #icone {
     width: 24px;
     height: 24px;
@@ -123,7 +127,8 @@ button {
 
 #conteudo-site {
     display: none;
-    padding-top: 62px;
+    padding-top: 66px;
+    padding-bottom: 32px;
 }
 
 /* ===== MENU DE NAVEGAÇÃO ===== */
@@ -164,6 +169,13 @@ nav ul li a:hover {
     transform: translateY(-1px);
 }
 
+h3 {
+    text-align: center;
+    margin: 14px 12px 10px;
+    color: #0a1f44;
+    font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+}
+
 /* ===== DIV DICAS ===== */
 .dicas {
     width: 100%;
@@ -171,14 +183,16 @@ nav ul li a:hover {
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
+    justify-content: center;
     align-items: center;
     gap: 10px;
     padding: 12px;
     overflow-x: auto;
+    text-align: center;
 }
 
 .dicas button {
-    flex: 1 0 auto;
+    flex: 0 0 auto;
     min-width: max-content;
     background-color: transparent;
     color: #ffffff;
@@ -189,28 +203,120 @@ nav ul li a:hover {
     font-weight: bold;
     cursor: pointer;
     white-space: nowrap;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .dicas button:hover {
     background-color: #ffffff;
     color: #0a1f44;
+    transform: translateY(-1px);
+}
+
+/* ===== NOVA DIV ABAIXO DE DICAS ===== */
+.painel-dicas {
+    max-width: 1200px;
+    margin: 16px auto 0;
+    padding: 16px 20px;
+    background-color: #ffffff;
+    border-left: 5px solid #ff8c00;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(10, 31, 68, 0.08);
+}
+
+.painel-dicas-topo {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.badge-dica {
+    background-color: #0a1f44;
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.3px;
+}
+
+.painel-dicas h4 {
+    color: #0a1f44;
+    font-size: 1.05rem;
+    margin: 0;
+}
+
+.painel-dicas p {
+    color: #444444;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+/* ===== GALERIA DE IMAGENS (CENTRALIZADA) ===== */
+.galeria-imagens {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 14px;
+    max-width: 1200px;
+    margin: 18px auto 0;
+    padding: 0 12px;
+}
+
+.card-imagem {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1 1 280px;
+    max-width: 360px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.card-imagem img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    object-position: center;
+    margin: 0 auto;
 }
 
 @media (max-width: 768px) {
     #conteudo-site {
-        padding-top: 58px;
+        padding-top: 60px;
     }
 
     nav ul li a {
         padding: 8px 10px;
+    }
+
+    .painel-dicas {
+        margin: 14px 12px 0;
+        padding: 14px 16px;
+    }
+
+    .galeria-imagens {
+        gap: 12px;
+    }
+
+    .card-imagem {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+
+    .card-imagem img {
+        height: 210px;
     }
 }
 
 /* ===== SMARTPHONES PEQUENOS ===== */
 @media (max-width: 480px) {
     #conteudo-site {
-        padding-top: 52px;
+        padding-top: 54px;
     }
 
     nav ul {
@@ -219,7 +325,7 @@ nav ul li a:hover {
     }
 
     nav ul li a {
-        padding: 7px 9px;
+        padding: 7px 4px;
         font-size: 0.85rem;
     }
 }
